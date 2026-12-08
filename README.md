@@ -1,93 +1,127 @@
-# Codru Air: aplicație web pentru o companie aeriană
+# Codru Air: a web application for an airline
 
-Lucru individual, Tehnologii Web Avansate, varianta 9.
-Autor: Mancos Alexandru, grupa INFA 241.
+**English** | [Română](README.ro.md)
 
-Codru Air este o companie aeriană fictivă cu baza la Aeroportul Internațional Chișinău (RMO).
-Aplicația permite căutarea zborurilor, rezervarea cu alegerea locului pe harta avionului,
-gestionarea rezervărilor din contul personal, check-in online cu carte de îmbarcare și
-administrarea zborurilor.
+Individual project for the Advanced Web Technologies course (Tehnologii Web Avansate), topic 9,
+Academy of Economic Studies of Moldova (ASEM).
+Author: Mancos Alexandru, group INFA 241.
 
-## Tehnologii
+Codru Air is a fictional airline based at Chișinău International Airport (RMO). The app lets you search
+for flights, book them while picking seats on the aircraft seat map, manage bookings from your account,
+check in online and get a boarding pass, and manage flights from an admin panel.
+The interface is in Romanian.
+
+## Tech stack
 
 - **Frontend:** HTML, CSS, JavaScript, React 19, React Router 7, Vite 8
 - **Backend:** Node.js 24, Express 5, JSON Web Token, bcryptjs
-- **Baza de date:** MySQL / MariaDB (driver `mysql2`)
+- **Database:** MySQL / MariaDB (`mysql2` driver)
 
-## Structura
+## Features
+
+- Flight search by origin, destination, date and number of passengers, with flights from nearby days (±3 days)
+- Booking for 1-6 passengers with seat selection on an Airbus A320 seat map (Business and Economy)
+- User accounts: sign up, log in with JWT, "My bookings" page, booking cancellation
+- Online check-in with booking code (PNR) and last name, with a boarding pass
+- Admin panel: statistics, create / edit / delete flights, all bookings, contact messages
+- Content pages: home with deals, destinations, about, contact form, 404 page
+- Responsive layout for phones
+
+## Project structure
 
 ```
 CodruAir/
-├── server/                 API REST (Express)
-│   ├── db/schema.sql       tabelele bazei de date
-│   ├── db/init.js          creează baza și o umple cu date demo
-│   ├── db/verificare.sql   interogări de verificare
-│   ├── src/index.js        pornirea serverului
-│   ├── src/db.js           conexiunea la MySQL (pool)
+├── server/                 REST API (Express)
+│   ├── db/schema.sql       database tables
+│   ├── db/init.js          creates the database and fills it with demo data
+│   ├── db/verificare.sql   queries for checking the data
+│   ├── src/index.js        server entry point
+│   ├── src/db.js           MySQL connection pool
 │   ├── src/auth.js         JWT, requireAuth, requireAdmin
-│   ├── src/validate.js     reguli de validare comune
+│   ├── src/validate.js     shared validation rules
 │   ├── src/routes/         auth, public, bookings, admin
-│   └── test-api.sh         teste rapide cu curl
-├── client/                 aplicația React
-│   ├── src/main.jsx        rutele aplicației
-│   ├── src/api.js          apeluri fetch și formatare
-│   ├── src/AuthContext.jsx starea utilizatorului
-│   ├── src/components/     antet, subsol, formular de căutare, carduri
-│   ├── src/pages/          câte un fișier pentru fiecare pagină
-│   └── src/styles.css      stilurile
-└── docs/                   raportul și capturile de ecran
+│   └── test-api.sh         quick API tests with curl
+├── client/                 React application
+│   ├── src/main.jsx        routes
+│   ├── src/api.js          fetch calls and formatting
+│   ├── src/AuthContext.jsx logged-in user state
+│   ├── src/components/     header, footer, search form, cards, icons
+│   ├── src/pages/          one file per page
+│   └── src/styles.css      styles
+└── docs/                   report (Romanian) and screenshots
 ```
 
-## Pornire
+## Getting started
 
-Este nevoie de Node.js 20+ și de un server MySQL sau MariaDB.
+You need Node.js 20+ and a MySQL or MariaDB server.
 
-1. Creează un utilizator MySQL (o singură dată):
+1. Create a MySQL user (once):
 
    ```sql
    CREATE USER 'twa'@'localhost' IDENTIFIED BY 'twa123';
    GRANT ALL PRIVILEGES ON codru_air.* TO 'twa'@'localhost';
    ```
 
-   Alte date de conectare se pot da prin variabilele `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`.
+   Other connection settings can be passed with the `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS` and `DB_NAME`
+   environment variables, and the token secret with `JWT_SECRET`.
 
-2. Instalează pachetele și creează baza de date cu date demo:
+2. Install the packages and create the database with demo data:
 
    ```bash
    cd server && npm install && npm run db:init
    cd ../client && npm install && npm run build
    ```
 
-3. Pornește serverul:
+3. Start the server:
 
    ```bash
    cd ../server && npm start
    ```
 
-   Aplicația este la http://localhost:4000 (serverul livrează și API-ul, și fișierele React din `client/dist`).
+   Open http://localhost:4000 (the server serves both the API and the React build from `client/dist`).
 
-Pentru dezvoltare se pot porni separat `npm run dev` în `server/` și `npm run dev` în `client/`
-(Vite pe portul 5173 trimite cererile `/api` către serverul de pe portul 4000).
+For development you can run `npm run dev` in `server/` and `npm run dev` in `client/` separately
+(Vite on port 5173 forwards `/api` requests to the server on port 4000).
 
-## Conturi demo
+Demo flights are generated for the next 60 days from the moment you run `npm run db:init`.
 
-| Rol           | E-mail                  | Parolă    |
-|---------------|-------------------------|-----------|
-| Administrator | admin@codruair.md       | admin123  |
-| Client        | ion.popescu@example.com | client123 |
+## Demo accounts
 
-## Reguli principale
+| Role  | Email                   | Password  |
+|-------|-------------------------|-----------|
+| Admin | admin@codruair.md       | admin123  |
+| User  | ion.popescu@example.com | client123 |
 
-- zborurile pleacă din Chișinău sau se întorc la Chișinău (9 destinații);
-- Airbus A320 cu 30 de rânduri × 6 locuri; rândurile 1-3 sunt Business (preț × 2,5);
-- rezervările se închid cu 2 ore înainte de plecare;
-- anularea este permisă cu cel mult 24 de ore înainte de plecare;
-- check-in-ul online este deschis între 48 de ore și 1 oră înainte de plecare;
-- un loc nu poate fi vândut de două ori (tranzacție cu `SELECT ... FOR UPDATE` și index unic în MySQL);
-- un zbor cu rezervări confirmate nu se poate șterge, doar anula.
+## Main rules
 
-## Fotografii
+- every flight starts or ends in Chișinău (9 destinations);
+- Airbus A320 with 30 rows × 6 seats; rows 1-3 are Business (price × 2.5);
+- bookings close 2 hours before departure;
+- cancellation is allowed up to 24 hours before departure;
+- online check-in is open from 48 hours to 1 hour before departure;
+- a seat can never be sold twice (a transaction with `SELECT ... FOR UPDATE` plus a unique index in MySQL);
+- a flight with confirmed bookings cannot be deleted, only cancelled.
 
-Fotografiile destinațiilor (`client/public/img/dest/`) și fundalul paginii principale (`client/public/img/hero.jpg`,
-Codrii Tigheci) sunt preluate de pe Wikimedia Commons, cu licențe CC BY / CC BY-SA. Autorii și licențele sunt
-în `client/src/imageCredits.js` și se afișează în pagina „Despre noi”.
+## API overview
+
+| Method      | Route                               | Access | Description                                   |
+|-------------|-------------------------------------|--------|-----------------------------------------------|
+| POST        | /api/auth/register                  | public | create a user account                         |
+| POST        | /api/auth/login                     | public | log in, returns a JWT (valid for 8 h)         |
+| GET         | /api/flights?from&to&date&passengers| public | flights on the chosen day and nearby days     |
+| GET         | /api/flights/:id                    | public | one flight with its taken seats               |
+| POST        | /api/bookings                       | user   | create a booking                              |
+| GET         | /api/bookings/my                    | user   | the user's bookings                           |
+| POST        | /api/bookings/:pnr/cancel           | user   | cancel a booking and free its seats           |
+| GET         | /api/bookings/lookup?pnr&lastName   | public | find a booking for check-in                   |
+| POST        | /api/bookings/checkin               | public | check in the booking's passengers             |
+| GET/POST    | /api/admin/flights                  | admin  | list and create flights                       |
+| PUT/DELETE  | /api/admin/flights/:id              | admin  | edit and delete a flight                      |
+
+The full list is in the report (`docs/`).
+
+## Photos
+
+The destination photos (`client/public/img/dest/`) and the home page background (`client/public/img/hero.jpg`,
+Codrii Tigheci forest) come from Wikimedia Commons under CC BY / CC BY-SA licenses. Authors and licenses are listed
+in `client/src/imageCredits.js` and shown on the "Despre noi" (About) page.
