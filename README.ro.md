@@ -3,7 +3,6 @@
 [English](README.md) | **Română**
 
 Lucru individual, Tehnologii Web Avansate, varianta 9.
-Autor: Mancos Alexandru, grupa INFA 241.
 
 Codru Air este o companie aeriană fictivă cu baza la Aeroportul Internațional Chișinău (RMO).
 Aplicația permite căutarea zborurilor, rezervarea cu alegerea locului pe harta avionului,

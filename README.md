@@ -4,7 +4,6 @@
 
 Individual project for the Advanced Web Technologies course (Tehnologii Web Avansate), topic 9,
 Academy of Economic Studies of Moldova (ASEM).
-Author: Mancos Alexandru, group INFA 241.
 
 Codru Air is a fictional airline based at Chișinău International Airport (RMO). The app lets you search
 for flights, book them while picking seats on the aircraft seat map, manage bookings from your account,
